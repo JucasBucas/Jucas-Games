@@ -1,0 +1,11 @@
+@font-face {
+  font-family: Qest;
+  src: url("source/Fonts/AvQest.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Neuropol;
+  src: url("source/Fonts/neuropol x rg.ttf") format("truetype");
+}
+
+#game { width: min(288px, 100%); height: auto; background: #141414; }

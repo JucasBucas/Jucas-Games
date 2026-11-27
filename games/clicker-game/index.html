@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coin Empire</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff7a00;
+      --primary-light: #ffb224;
+      --secondary: #4f46e5;
+      --dark: #1e293b;
+      --light: #f9fafb;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --success: #10b981;
+      --gold: #ffd700;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--dark);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      padding: 0.5rem;
+    }
+    
+    .app-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .home-link {
+      display: block;
+      max-width: 1100px;
+      margin: 0 auto 10px;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .home-link:hover { color: #ffe4a0; }
+    
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+    }
+    
+    .header {
+      padding: 1rem 1.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 20px 20px 0 0;
+    }
+    
+    .click-area {
+      padding: 1.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+    }
+    
+    #mainButton {
+      background: linear-gradient(180deg, var(--primary-light), var(--primary));
+      border: none;
+      border-radius: 50%;
+      width: 180px;
+      height: 180px;
+      color: white;
+      font-size: 1.6rem;
+      font-weight: 800;
+      box-shadow: 0 15px 30px rgba(255, 122, 0, 0.4);
+      transition: all 0.1s ease;
+      margin: 0.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    #mainButton::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.3s ease;
+    }
+    
+    #mainButton:hover::before {
+      transform: rotate(45deg) translate(50%, 50%);
+    }
+    
+    #mainButton:active {
+      transform: scale(0.92);
+      box-shadow: 0 8px 20px rgba(255, 122, 0, 0.3);
+    }
+    
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      padding: 1.5rem;
+      background: rgba(249, 250, 251, 0.5);
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+      border-left: 4px solid var(--primary);
+    }
+    
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+    
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--dark);
+      opacity: 0.7;
+      font-weight: 500;
+    }
+    
+    .shop-container {
+      padding: 1.5rem;
+    }
+    
+    .upgrade-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+      border-left: 4px solid var(--primary);
+    }
+    
+    .upgrade-name {
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+    }
+    
+    .upgrade-desc {
+      font-size: 0.8rem;
+      color: var(--dark);
+      opacity: 0.8;
+      margin-bottom: 0.8rem;
+    }
+    
+    .upgrade-cost {
+      font-weight: 700;
+      color: var(--success);
+      font-size: 0.9rem;
+    }
+    
+    .buy-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    
+    .buy-btn:disabled {
+      background: #94a3b8;
+    }
+    
+    .action-buttons {
+      padding: 1rem 1.5rem;
+      background: rgba(249, 250, 251, 0.7);
+    }
+    
+    .btn-action {
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 0.8rem;
+      font-size: 1rem;
+      border: none;
+      width: 100%;
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    
+    .progress-container {
+      padding: 0 1.5rem 1.5rem;
+    }
+    
+    .progress {
+      height: 14px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+    
+    .auto-badge {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    
+    @media (min-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+      
+      .header {
+        padding: 1.5rem 2rem;
+      }
+      
+      .click-area {
+        padding: 2.5rem;
+      }
+      
+      #mainButton {
+        width: 220px;
+        height: 220px;
+        font-size: 2rem;
+        margin: 1rem auto;
+      }
+      
+      .stats-container {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.2rem;
+        padding: 2rem;
+      }
+      
+      .stat-card {
+        padding: 1.2rem;
+        border-radius: 16px;
+      }
+      
+      .stat-value {
+        font-size: 1.8rem;
+      }
+      
+      .stat-label {
+        font-size: 0.9rem;
+      }
+      
+      .shop-container {
+        padding: 2rem;
+      }
+      
+      .upgrade-card {
+        padding: 1.5rem;
+        border-radius: 16px;
+        margin-bottom: 1.2rem;
+      }
+      
+      .upgrade-name {
+        font-size: 1.1rem;
+      }
+      
+      .upgrade-desc {
+        font-size: 0.9rem;
+      }
+      
+      .upgrade-cost {
+        font-size: 1.1rem;
+      }
+      
+      .action-buttons {
+        padding: 1.5rem 2rem;
+      }
+      
+      .btn-action {
+        width: auto;
+        padding: 0.8rem 2rem;
+      }
+      
+      .progress-container {
+        padding: 0 2rem 2rem;
+      }
+    }
+    
+    @media (max-width: 360px) {
+      #mainButton {
+        width: 160px;
+        height: 160px;
+        font-size: 1.4rem;
+      }
+      
+      .stat-card {
+        padding: 0.8rem;
+      }
+      
+      .stat-value {
+        font-size: 1.2rem;
+      }
+      
+      .upgrade-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="home-link" href="../../index.html">← JucasGames</a>
+  <div class="app-container">
+    <div class="glass-card">
+      <div class="header">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h1 class="h4 mb-1">💰 Coin Empire</h1>
+            <div class="auto-badge">
+              <span>Auto: </span>
+              <span id="autoDisplay">0</span>
+              <span>/s</span>
+            </div>
+          </div>
+          <div>
+            <button id="saveBtn" class="btn btn-light btn-sm me-1">Save</button>
+            <button id="resetBtn" class="btn btn-outline-light btn-sm">Reset</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="click-area">
+        <div class="position-relative d-inline-block">
+          <button id="mainButton">TAP!</button>
+          <div id="particleContainer" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></div>
+        </div>
+      </div>
+      
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="stat-value" id="coinsDisplay">0</div>
+          <div class="stat-label">Total Coins</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="perClickDisplay">1</div>
+          <div class="stat-label">Coins Per Click</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="autoIncomeDisplay">0</div>
+          <div class="stat-label">Auto Income</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="totalClicksDisplay">0</div>
+          <div class="stat-label">Total Clicks</div>
+        </div>
+      </div>
+      
+      <div class="progress-container">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="fw-500" style="font-size: 0.9rem;">Next Milestone</span>
+          <span class="fw-500" style="font-size: 0.9rem;" id="nextMilestone">10K</span>
+        </div>
+        <div class="progress">
+          <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+        </div>
+      </div>
+      
+      <div class="shop-container">
+        <h4 class="mb-3">🏪 Upgrade Shop</h4>
+        <div id="shopItems" class="row"></div>
+      </div>
+      
+      <div class="action-buttons">
+        <button id="buyBestBtn" class="btn btn-action text-white" style="background:linear-gradient(135deg, var(--gold), #ffa500);">Buy Best Upgrade</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Coin Empire</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="toastMessage"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const defaultState = {
+      coins: 0,
+      perClick: 1,
+      clicksTotal: 0,
+      autoIncome: 0,
+      upgrades: {}
+    };
+
+    let state = JSON.parse(localStorage.getItem('coin_empire')) || {...defaultState};
+
+    const upgrades = [
+      { id: 'cursor', name: 'Cursor', baseCost: 10, effect: { perClick: 1 }, description: '+1 coin per click' },
+      { id: 'apprentice', name: 'Apprentice', baseCost: 50, effect: { perClick: 2 }, description: '+2 coins per click' },
+      { id: 'miner', name: 'Miner', baseCost: 100, effect: { autoIncome: 1 }, description: '+1 coin per second' },
+      { id: 'excavator', name: 'Excavator', baseCost: 500, effect: { autoIncome: 5 }, description: '+5 coins per second' },
+      { id: 'factory', name: 'Factory', baseCost: 1200, effect: { autoIncome: 15, perClick: 5 }, description: 'Mass production boost' },
+      { id: 'plant', name: 'Industrial Plant', baseCost: 5000, effect: { autoIncome: 50, perClick: 10 }, description: 'Heavy industry' },
+      { id: 'ai', name: 'AI System', baseCost: 15000, effect: { autoIncome: 150, perClick: 25 }, description: 'Automated intelligence' },
+      { id: 'quantum', name: 'Quantum Computer', baseCost: 50000, effect: { autoIncome: 500, perClick: 50 }, description: 'Quantum computing power' }
+    ];
+
+    function formatNumber(num) {
+      if (num < 1000) return Math.floor(num).toString();
+      if (num < 1000000) return (num / 1000).toFixed(1) + 'K';
+      if (num < 1000000000) return (num / 1000000).toFixed(1) + 'M';
+      return (num / 1000000000).toFixed(1) + 'B';
+    }
+
+    function showToast(message) {
+      const toastMessage = document.getElementById('toastMessage');
+      const liveToast = document.getElementById('liveToast');
+      toastMessage.textContent = message;
+      const toast = new bootstrap.Toast(liveToast);
+      toast.show();
+    }
+
+    function spawnParticles(count) {
+      const container = document.getElementById('particleContainer');
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = 8 + Math.random() * 12;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = '50%';
+        particle.style.top = '50%';
+        particle.style.background = `hsl(${Math.random() * 30 + 20}, 100%, 50%)`;
+        container.appendChild(particle);
+        
+        const animation = particle.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${(Math.random() - 0.5) * 150}px, -${Math.random() * 180}px) scale(0.5)`, opacity: 0 }
+        ], {
+          duration: 800 + Math.random() * 400,
+          easing: 'cubic-bezier(0, .9, .57, 1)'
+        });
+        
+        animation.onfinish = () => particle.remove();
+      }
+    }
+
+    function handleClick() {
+      state.coins += state.perClick;
+      state.clicksTotal++;
+      spawnParticles(3 + Math.floor(state.perClick / 5));
+      updateDisplay();
+    }
+
+    function buyUpgrade(upgradeId) {
+      const upgrade = upgrades.find(u => u.id === upgradeId);
+      const level = state.upgrades[upgradeId] || 0;
+      const cost = Math.floor(upgrade.baseCost * Math.pow(1.15, level));
+      
+      if (state.coins < cost) {
+        showToast('Not enough coins!');
+        return;
+      }
+      
+      state.coins -= cost;
+      state.upgrades[upgradeId] = level + 1;
+      
+      if (upgrade.effect.perClick) {
+        state.perClick += upgrade.effect.perClick;
+      }
+      
+      if (upgrade.effect.autoIncome) {
+        state.autoIncome += upgrade.effect.autoIncome;
+      }
+      
+      showToast(`${upgrade.name} purchased!`);
+      updateDisplay();
+    }
+
+    function buyBestAffordable() {
+      const affordableUpgrades = upgrades.map(upgrade => {
+        const level = state.upgrades[upgrade.id] || 0;
+        const cost = Math.floor(upgrade.baseCost * Math.pow(1.15, level));
+        return { ...upgrade, cost, level };
+      }).filter(upgrade => upgrade.cost <= state.coins);
+      
+      if (affordableUpgrades.length === 0) {
+        showToast('No affordable upgrades!');
+        return;
+      }
+      
+      affordableUpgrades.sort((a, b) => b.cost - a.cost);
+      buyUpgrade(affordableUpgrades[0].id);
+    }
+
+    function renderShop() {
+      const shopContainer = document.getElementById('shopItems');
+      shopContainer.innerHTML = '';
+      
+      upgrades.forEach(upgrade => {
+        const level = state.upgrades[upgrade.id] || 0;
+        const cost = Math.floor(upgrade.baseCost * Math.pow(1.15, level));
+        const canAfford = state.coins >= cost;
+        
+        const col = document.createElement('div');
+        col.className = 'col-12 col-md-6 col-lg-4 mb-3';
+        
+        col.innerHTML = `
+          <div class="upgrade-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div class="flex-grow-1">
+                <div class="upgrade-name">${upgrade.name} <small class="text-muted">Lv. ${level}</small></div>
+                <div class="upgrade-desc">${upgrade.description}</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="upgrade-cost">${formatNumber(cost)} coins</div>
+              <button class="buy-btn" ${!canAfford ? 'disabled' : ''}>
+                ${canAfford ? 'Buy' : 'Need Coins'}
+              </button>
+            </div>
+          </div>
+        `;
+        
+        col.querySelector('button').addEventListener('click', () => buyUpgrade(upgrade.id));
+        shopContainer.appendChild(col);
+      });
+    }
+
+    function updateDisplay() {
+      document.getElementById('coinsDisplay').textContent = formatNumber(state.coins);
+      document.getElementById('perClickDisplay').textContent = formatNumber(state.perClick);
+      document.getElementById('autoIncomeDisplay').textContent = formatNumber(state.autoIncome);
+      document.getElementById('autoDisplay').textContent = formatNumber(state.autoIncome);
+      document.getElementById('totalClicksDisplay').textContent = formatNumber(state.clicksTotal);
+      
+      const nextMilestone = 10000 * Math.pow(1.5, Math.floor(state.clicksTotal / 5000));
+      const progress = Math.min(100, (state.coins / nextMilestone) * 100);
+      document.getElementById('progressBar').style.width = `${progress}%`;
+      document.getElementById('nextMilestone').textContent = formatNumber(nextMilestone);
+      
+      renderShop();
+      localStorage.setItem('coin_empire', JSON.stringify(state));
+    }
+
+    document.getElementById('mainButton').addEventListener('click', handleClick);
+    document.getElementById('buyBestBtn').addEventListener('click', buyBestAffordable);
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      localStorage.setItem('coin_empire', JSON.stringify(state));
+      showToast('Game saved successfully!');
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('Are you sure you want to reset your game? All progress will be lost!')) {
+        state = {...defaultState};
+        localStorage.removeItem('coin_empire');
+        updateDisplay();
+        showToast('Game reset successfully!');
+      }
+    });
+
+    setInterval(() => {
+      if (state.autoIncome > 0) {
+        state.coins += state.autoIncome;
+        updateDisplay();
+      }
+    }, 1000);
+
+    updateDisplay();
+  </script>
+</body>
+</html>

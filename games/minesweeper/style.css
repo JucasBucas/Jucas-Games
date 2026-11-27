@@ -1,0 +1,112 @@
+body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+.home-link {
+    display: block;
+    max-width: 800px;
+    margin: 0 auto 12px;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+}
+.home-link:hover { color: #fff3a7; }
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .title {
+            color: #2d3748;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .stats {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .stat-item {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        .controls {
+            margin: 20px 0;
+        }
+        .grid {
+            display: grid;
+            gap: 4px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+        .cell {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #edf2f7;
+            user-select: none;
+        }
+        .cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .cell.revealed {
+            background: #fff;
+            border-color: #a0aec0;
+        }
+        .cell.mine {
+            background: #fc8181;
+            color: white;
+        }
+        .cell.flagged {
+            background: #f6e05e;
+            color: #744210;
+        }
+        .number-1 { color: #3182ce; }
+        .number-2 { color: #38a169; }
+        .number-3 { color: #e53e3e; }
+        .number-4 { color: #805ad5; }
+        .number-5 { color: #d69e2e; }
+        .number-6 { color: #00b5d8; }
+        .number-7 { color: #d53f8c; }
+        .number-8 { color: #1a202c; }
+        .game-over {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .game-over-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .difficulty-btn {
+            margin: 5px;
+        }
