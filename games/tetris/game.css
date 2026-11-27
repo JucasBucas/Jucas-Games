@@ -1,0 +1,29 @@
+@font-face {
+  font-family: Alternity;
+  src: url("source/Fonts/Alternity-8w7J.ttf") format("truetype");
+}
+
+.tetris-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 150px;
+  justify-content: center;
+  gap: 18px;
+  align-items: start;
+}
+
+#board { width: min(300px, 100%); height: auto; }
+#next-piece { max-width: 100%; background: #1f194c; border-radius: 6px; }
+.tetris-side h2 { font: 1rem Alternity, sans-serif; }
+.tetris-side p { margin-top: 16px; color: #b7bbca; font-size: .79rem; line-height: 1.8; }
+.tetris-mobile-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.tetris-mobile-controls button { border: 1px solid rgba(255,255,255,.15); border-radius: 6px; padding: 8px; background: #272d42; color: white; }
+.game-instructions { min-height: 1.5em; color: #ff9aab; }
+
+@media (max-width: 520px) {
+  .tetris-layout { grid-template-columns: minmax(0, 300px); }
+  .tetris-side { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; }
+  .tetris-side h2 { display: none; }
+  #next-piece { width: 90px; height: 75px; }
+  .tetris-side p { margin: 0; }
+  .tetris-mobile-controls { grid-column: 1 / -1; grid-template-columns: repeat(5, 1fr); }
+}

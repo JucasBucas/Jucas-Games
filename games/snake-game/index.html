@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake Game — JucasGames</title>
+  <link rel="icon" href="source/snake.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../game-shell.css" rel="stylesheet">
+  <link href="game.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="game-nav"><a class="game-home-link" href="../../index.html">← JucasGames</a></nav>
+  <main class="game-page">
+    <header class="game-page-heading"><h1>Snake Game</h1><p>Eat, grow and beat your best score.</p></header>
+    <section class="game-frame">
+      <div class="game-toolbar">
+        <span class="game-status" id="score-label">Score: <strong id="score">0</strong></span>
+        <span class="game-status">High Score: <strong id="high-score">0</strong></span>
+        <button class="game-control game-control-primary" id="restart" type="button">Restart</button>
+      </div>
+      <canvas id="game" class="game-canvas" width="500" height="500" aria-label="Snake Game board"></canvas>
+      <div class="snake-pad" aria-label="Touch controls">
+        <button class="game-control" data-direction="up" aria-label="Move up">↑</button>
+        <button class="game-control" data-direction="left" aria-label="Move left">←</button>
+        <button class="game-control" data-direction="down" aria-label="Move down">↓</button>
+        <button class="game-control" data-direction="right" aria-label="Move right">→</button>
+      </div>
+      <p class="game-instructions">Arrow keys or WASD to move · P to pause</p>
+      <p class="game-message" id="message" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

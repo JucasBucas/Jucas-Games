@@ -1,0 +1,16 @@
+#game { width: min(500px, 100%); height: auto; background: #1e1e1e; }
+
+.snake-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  justify-content: center;
+  gap: 5px;
+  margin: 14px auto 0;
+}
+
+.snake-pad [data-direction="up"] { grid-column: 2; }
+.snake-pad [data-direction="left"] { grid-column: 1; }
+.snake-pad [data-direction="down"] { grid-column: 2; }
+.snake-pad [data-direction="right"] { grid-column: 3; }
+.snake-pad .game-control { font-size: 1.15rem; }
+.game-message { min-height: 1.5em; color: #ff9090; text-align: center; }
