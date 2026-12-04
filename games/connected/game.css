@@ -1,0 +1,101 @@
+@font-face {
+  font-family: "Connected Aladin";
+  src: url("assets/fonts/Aladin-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Connected Bubblegum";
+  src: url("assets/fonts/BubblegumSans-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Connected Score";
+  src: url("assets/fonts/DroneflyRegular-K78LA.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Connected Final";
+  src: url("assets/fonts/DalelandsUncialBold-82zA.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Connected Game Over";
+  src: url("assets/fonts/ghostclan.ttf") format("truetype");
+  font-display: swap;
+}
+
+.connected-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.connected-hud {
+  display: flex;
+  justify-content: space-between;
+  width: min(100%, 288px);
+  margin-bottom: 12px;
+  padding: 0 3px;
+}
+
+.connected-stage {
+  position: relative;
+  width: min(288px, 100%);
+  overflow: hidden;
+  border: 2px solid #1e90ff;
+  border-radius: 10px;
+  background: #191919;
+  box-shadow: 0 16px 38px rgba(0,0,0,.32);
+  aspect-ratio: 9 / 16;
+}
+
+.connected-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #191919;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+
+.connected-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 17, 26, .88);
+  color: #fff;
+  text-align: center;
+}
+
+.connected-overlay[hidden] { display: none; }
+.connected-kicker { margin: 0 0 12px; color: #a9c8ff; font-size: .62rem; font-weight: 800; letter-spacing: .14em; }
+.connected-overlay h2 { margin: 0 0 10px; color: #fff; font: 2.8rem/1 "Connected Aladin", cursive; }
+.connected-overlay > p:not(.connected-kicker) { max-width: 220px; margin: 0 0 19px; color: #d3d7e5; font: 1.05rem/1.35 "Connected Bubblegum", sans-serif; }
+.connected-modes { display: flex; justify-content: center; gap: 12px; }
+.mode-button { padding: 0; border: 0; border-radius: 5px; background: transparent; transition: transform .15s ease; }
+.mode-button:hover { transform: translateY(-2px); }
+.mode-button img { display: block; width: 70px; height: 24px; }
+.connected-caption { max-width: 200px; margin-top: 16px; color: #bdc5d6; font-size: .7rem; }
+.connected-score-line { margin-bottom: 8px !important; }
+.connected-score-line strong { color: #fff; font: 2.4rem "Connected Final", Georgia, serif; }
+.connected-best-line { margin: 0 0 4px !important; color: #65e19a !important; font: 1.1rem "Connected Bubblegum", sans-serif !important; }
+.connected-actions { display: flex; justify-content: center; gap: 20px; margin-top: 12px; }
+.icon-action { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 68px; border: 0; background: transparent; color: #fff; font: .78rem "Connected Bubblegum", sans-serif; }
+.icon-action img { width: 30px; height: 30px; object-fit: contain; }
+.icon-action:hover { color: #91c8ff; transform: translateY(-2px); }
+
+@media (max-width: 575px) {
+  .connected-frame { padding-inline: 8px; }
+  .connected-overlay { padding: 17px; }
+  .connected-overlay h2 { font-size: 2.45rem; }
+}
