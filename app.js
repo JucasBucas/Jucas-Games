@@ -88,6 +88,16 @@ const games = [
     href: "games/hyper-tile/index.html",
     image: "",
     description: "Dash between tiles, hit the glowing target, and dodge hazards. Sound-free."
+  },
+  {
+    id: "connected",
+    name: "Connected",
+    icon: "🔵",
+    category: "Arcade",
+    tags: ["arcade", "quick"],
+    href: "games/connected/index.html",
+    image: "",
+    description: "Reverse the orbiting balls, collect coins, and dodge incoming tiles."
   }
 ];
 
@@ -137,7 +147,8 @@ function cardColor(id) {
     tetris: "linear-gradient(145deg,#365784,#292c4b)",
     "picture-puzzle": "linear-gradient(145deg,#426786,#2b344e)",
     wordle: "linear-gradient(145deg,#477a4f,#253b36)",
-    "hyper-tile": "linear-gradient(145deg,#276c8f,#202b45)"
+    "hyper-tile": "linear-gradient(145deg,#276c8f,#202b45)",
+    connected: "linear-gradient(145deg,#3468a8,#20263f)"
   };
   return colors[id];
 }
