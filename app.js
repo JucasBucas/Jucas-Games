@@ -78,6 +78,16 @@ const games = [
     href: "games/wordle/index.html",
     image: "",
     description: "Guess the hidden word in four, five, or six letters."
+  },
+  {
+    id: "hyper-tile",
+    name: "Hyper Tile",
+    icon: "🔷",
+    category: "Arcade",
+    tags: ["arcade", "quick"],
+    href: "games/hyper-tile/index.html",
+    image: "",
+    description: "Dash between tiles, hit the glowing target, and dodge hazards. Sound-free."
   }
 ];
 
@@ -126,7 +136,8 @@ function cardColor(id) {
     minesweeper: "linear-gradient(145deg,#5b4b55,#343547)",
     tetris: "linear-gradient(145deg,#365784,#292c4b)",
     "picture-puzzle": "linear-gradient(145deg,#426786,#2b344e)",
-    wordle: "linear-gradient(145deg,#477a4f,#253b36)"
+    wordle: "linear-gradient(145deg,#477a4f,#253b36)",
+    "hyper-tile": "linear-gradient(145deg,#276c8f,#202b45)"
   };
   return colors[id];
 }
