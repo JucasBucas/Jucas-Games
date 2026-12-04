@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131f">
+  <title>Hyper Tile — JucasGames</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../game-shell.css" rel="stylesheet">
+  <link href="game.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="game-nav"><a class="game-home-link" href="../../index.html">← JucasGames</a></nav>
+  <main class="game-page">
+    <header class="game-page-heading">
+      <h1>Hyper Tile</h1>
+      <p>A sound-free dash across a grid of targets and hazards.</p>
+    </header>
+    <section class="game-frame hyper-frame" aria-label="Hyper Tile game">
+      <div class="hyper-hud">
+        <span class="game-status">Score <strong id="score">0</strong></span>
+        <span class="game-status">Best <strong id="best-score">0</strong></span>
+      </div>
+      <div class="hyper-stage">
+        <canvas id="game-canvas" class="hyper-canvas" width="288" height="512" tabindex="0"
+          aria-label="Hyper Tile playfield. Click or press Space to dash between tiles."></canvas>
+        <section class="hyper-overlay" id="menu-overlay" aria-labelledby="menu-title">
+          <p class="hyper-kicker">A COLORFUL QUICK-PLAY CHALLENGE</p>
+          <h2 id="menu-title">Hyper Tile</h2>
+          <p>Dash between tiles, reach the glowing target, and avoid the skull-marked hazards.</p>
+          <button class="hyper-action" id="start-game" type="button">Start game</button>
+          <span class="hyper-caption">Click or press Space to dash · No sound</span>
+        </section>
+        <section class="hyper-overlay" id="result-overlay" aria-labelledby="result-title" hidden>
+          <p class="hyper-kicker">RUN COMPLETE</p>
+          <h2 id="result-title">Game over</h2>
+          <p class="hyper-score-line">Score <strong id="final-score">0</strong></p>
+          <p class="hyper-best-line">Best <strong id="final-best">0</strong></p>
+          <div class="hyper-actions">
+            <button class="hyper-icon-action" id="home-game" type="button" aria-label="Return to title">
+              <img src="assets/homeBtn.png" alt=""> Home
+            </button>
+            <button class="hyper-icon-action" id="replay-game" type="button" aria-label="Play again">
+              <img src="assets/replay.png" alt=""> Replay
+            </button>
+          </div>
+        </section>
+      </div>
+      <p class="game-instructions" id="game-message" aria-live="polite">
+        Click or press Space to dash toward the moving guide. Land on the target tile to score.
+      </p>
+      <p class="hyper-sound-note">This game has no audio.</p>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
