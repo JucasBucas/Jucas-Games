@@ -1,0 +1,48 @@
+:root{
+        --bg:#fff;
+        --fg:#1a1a1b;
+        --tile:#d3d6da;
+        --key:#d3d6da;
+        --abs:#787c7e;
+        --pre:#c9b458;
+        --cor:#6aaa64;
+        --card:#f4f4f5;
+        box-sizing:border-box;
+        padding-top:env(safe-area-inset-top,0px);
+        padding-bottom:env(safe-area-inset-bottom,0px)
+    }
+    @media (prefers-color-scheme:dark){
+        :root:not([data-theme="light"]){--bg:#121213;--fg:#f4f4f5;--tile:#3a3a3c;--key:#818384;--abs:#3a3a3c;--pre:#b59f3b;--cor:#538d4e;--card:#232325}
+    }
+
+    :root[data-theme="dark"]
+    {--bg:#121213;
+    --fg:#f4f4f5;--tile:#3a3a3c;
+    --key:#818384;--abs:#3a3a3c;
+    --pre:#b59f3b;--cor:#538d4e;
+    --card:#232325
+    }
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;padding:8px}
+.home-link{align-self:flex-start;margin:4px 0;color:inherit;font-size:.9rem;text-decoration:none}
+.home-link:hover{text-decoration:underline}
+h1{margin:4px 0;font-size:1.5rem;letter-spacing:.1em}
+.top{display:flex;gap:6px;align-items:center;margin:4px 0 8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.len{border:2px solid var(--tile);background:none;border-radius:8px;padding:6px 14px;font-weight:700}
+.len.on{background:var(--cor);border-color:var(--cor);color:#fff}
+.new{border:0;background:var(--card);border-radius:8px;padding:8px 14px;font-weight:600}
+#board{display:grid;gap:5px;margin:8px 0;flex:0 1 auto}
+.row{display:grid;gap:5px}
+.t{width:min(58px,12vw);aspect-ratio:1;border:2px solid var(--tile);display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:800;text-transform:uppercase}
+.t.f{border-color:var(--abs)}
+.t.c,.t.p,.t.a{color:#fff;border-color:transparent}
+.c{background:var(--cor)}.p{background:var(--pre)}.a{background:var(--abs)}
+.shake{animation:s .4s}@keyframes s{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#msg{min-height:1.6em;font-weight:600;text-align:center;margin:2px 0}
+#kb{width:100%;max-width:500px;margin-top:auto;padding-bottom:6px}
+.kr{display:flex;gap:5px;justify-content:center;margin-bottom:6px}
+.k{flex:1;height:52px;border:0;border-radius:5px;background:var(--key);font-weight:700;text-transform:uppercase;font-size:.9rem;padding:0}
+.k.w{flex:1.6}.k.c,.k.p,.k.a{color:#fff}
+.k.a{background:var(--abs)}
+small{opacity:.7}
