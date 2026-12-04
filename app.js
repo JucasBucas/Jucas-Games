@@ -68,6 +68,16 @@ const games = [
     href: "games/picture-puzzle/index.html",
     image: "games/picture-puzzle/source/images/nature_resized.png",
     description: "Slide each picture back into place and beat your move count."
+  },
+  {
+    id: "wordle",
+    name: "Wordle",
+    icon: "🟩",
+    category: "Puzzles",
+    tags: ["puzzle", "quick"],
+    href: "games/wordle/index.html",
+    image: "",
+    description: "Guess the hidden word in four, five, or six letters."
   }
 ];
 
@@ -115,7 +125,8 @@ function cardColor(id) {
     "memory-puzzle": "linear-gradient(145deg,#537c63,#253b36)",
     minesweeper: "linear-gradient(145deg,#5b4b55,#343547)",
     tetris: "linear-gradient(145deg,#365784,#292c4b)",
-    "picture-puzzle": "linear-gradient(145deg,#426786,#2b344e)"
+    "picture-puzzle": "linear-gradient(145deg,#426786,#2b344e)",
+    wordle: "linear-gradient(145deg,#477a4f,#253b36)"
   };
   return colors[id];
 }
